@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efecto Duotono Corporativo</title>
+    <style>
+        
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h2 {
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        
+        .perfiles-container {
+            display: flex;
+            gap: 40px;
+        }
+
+        .tarjeta-perfil {
+            text-align: center;
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        
+        .contenedor-duotono {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px auto;
+            border: 4px solid #00ffcc; 
+            
+           
+            background-color: #0a192f; 
+        }
+
+      
+        .contenedor-duotono img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            
+            
+            filter: grayscale(100%) contrast(1.2) brightness(0.9);
+            transition: all 0.4s ease;
+        }
+
+
+        .contenedor-duotono::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+         
+            background-color: #00ffcc; 
+            
+            
+            mix-blend-mode: darken; 
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+     
+        
+        .tarjeta-perfil:hover img {
+            filter: grayscale(0%) contrast(1) brightness(1);
+        }
+
+        .tarjeta-perfil:hover .contenedor-duotono::after {
+            opacity: 0; 
+        }
+
+        .nombre {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .puesto {
+            font-size: 14px;
+            color: #00ffcc; /* Texto neón */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Homogenización Automática de Perfiles</h2>
+    <p>Pasa el cursor sobre la tarjeta para ver la fotografía original multicolor</p>
+
+    <div class="perfiles-container">
+        
+        <div class="tarjeta-perfil">
+            <div class="contenedor-duotono">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" alt="Usuario">
+            </div>
+            <div class="nombre">Alejandra Silva</div>
+            <div class="puesto">Lead Developer</div>
+        </div>
+
+    </div>
+
+</body>
+</html>
